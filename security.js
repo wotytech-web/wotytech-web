@@ -152,9 +152,10 @@ class Security {
             const hostname = urlObj.hostname;
             
             // Verificar si el dominio está en la lista permitida
-            const isAllowed = SecurityConfig.ALLOWED_IMAGE_DOMAINS.some(domain => 
-                hostname === domain || hostname.endsWith('.' + domain)
-            );
+            const isSameOrigin = hostname === window.location.hostname;
+const isAllowed = isSameOrigin || SecurityConfig.ALLOWED_IMAGE_DOMAINS.some(domain => 
+    hostname === domain || hostname.endsWith('.' + domain)
+);
             
             if (!isAllowed) {
                 console.warn('🔒 Dominio de imagen no permitido:', hostname);
