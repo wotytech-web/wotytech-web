@@ -58,10 +58,10 @@ class Security {
         // document.addEventListener('contextmenu', e => e.preventDefault());
 
         // Detectar DevTools abierto (opcional - para protección adicional)
-        this.detectDevTools();
+        //this.detectDevTools();
 
         // Limpiar consola periódicamente
-        this.clearConsole();
+        //this.clearConsole();
 
         // Protección contra copiar código
         this.protectCode();
