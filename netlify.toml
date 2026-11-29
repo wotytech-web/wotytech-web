@@ -13,33 +13,30 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Protección XSS
-    X-XSS-Protection = "1; mode=block"
-    
     # Prevenir clickjacking
     X-Frame-Options = "DENY"
-    
+
     # Prevenir MIME sniffing
     X-Content-Type-Options = "nosniff"
-    
+
     # Referrer Policy
     Referrer-Policy = "strict-origin-when-cross-origin"
-    
+
     # Permissions Policy
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    
+
     # HSTS - Forzar HTTPS
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    
-    # Content Security Policy
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+    # Content Security Policy (incluye Google Analytics y Mercado Pago)
     Content-Security-Policy = """
       default-src 'self';
-      script-src 'self' https://sdk.mercadopago.com 'unsafe-inline';
+      script-src 'self' 'unsafe-inline' https://sdk.mercadopago.com https://*.mercadopago.com https://http2.mlstatic.com https://www.googletagmanager.com https://*.google-analytics.com;
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-      img-src 'self' https://i.ibb.co https: data:;
+      img-src 'self' https: data:;
       font-src 'self' https://fonts.gstatic.com;
-      connect-src 'self' https://api.mercadopago.com;
-      frame-src 'self' https://www.mercadopago.com;
+      connect-src 'self' https://api.mercadopago.com https://*.mercadopago.com https://*.mercadolibre.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com;
+      frame-src 'self' https://*.mercadopago.com https://*.mercadopago.com.ar;
       object-src 'none';
       base-uri 'self';
       form-action 'self';
@@ -47,26 +44,31 @@
       upgrade-insecure-requests;
     """
 
-# Headers específicos para archivos estáticos
+# ========================================
+# CACHÉ
+# JS y CSS se revalidan siempre, así los cambios se ven al instante.
+# Imágenes: 1 día.
+# ========================================
+
 [[headers]]
   for = "/*.js"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*.css"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*.jpg"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
   for = "/*.png"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
   for = "/*.html"
@@ -77,23 +79,8 @@
 # REDIRECTS
 # ========================================
 
-# Redirigir www a non-www (opcional)
-[[redirects]]
-  from = "https://www.tudominio.com/*"
-  to = "https://tudominio.com/:splat"
-  status = 301
-  force = true
-
 # SPA fallback - todas las rutas a index.html
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-
-# ========================================
-# CONFIGURACIÓN DE FORMULARIOS NETLIFY
-# ========================================
-
-# Los formularios se detectan automáticamente
-# Solo necesitás agregar: netlify data-netlify="true"
-# en tu <form> tag en el HTML
