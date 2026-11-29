@@ -382,36 +382,34 @@ function renderizarJuegos() {
         const tieneVariasImagenes = juego.imagenes && juego.imagenes.length > 1;
         
         return `
-            <div class="juego-card" style="background: linear-gradient(135deg, rgba(22, 33, 62, 0.9) 0%, rgba(15, 52, 96, 0.9) 100%); border-radius: 20px; overflow: hidden; border: 3px solid rgba(255, 215, 0, 0.5); box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2); transition: all 0.4s; position: relative;">
-                <div class="producto-galeria" id="galeria-juego-${juego.id}" style="height: 250px; background: #000; overflow: hidden; position: relative; border-bottom: 3px solid #ffd700;">
-                    <img src="${juego.imagenes[0]}" alt="${juego.nombre}" class="galeria-imagen-principal" onclick="abrirLightboxJuego(${juego.id}, 0)" data-juego="${juego.id}" data-indice="0" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.4s; padding: 0;">
+            <div class="juego-card">
+                <div class="producto-galeria juego-galeria" id="galeria-juego-${juego.id}">
+                    <img src="${juego.imagenes[0]}" alt="${juego.nombre}" class="galeria-imagen-principal" onclick="abrirLightboxJuego(${juego.id}, 0)" data-juego="${juego.id}" data-indice="0" loading="lazy">
                     ${tieneVariasImagenes ? `
                         <div class="galeria-flechas">
-                            <button class="galeria-flecha" onclick="event.stopPropagation(); cambiarImagenGaleriaJuego(${juego.id}, -1)">‹</button>
-                            <button class="galeria-flecha" onclick="event.stopPropagation(); cambiarImagenGaleriaJuego(${juego.id}, 1)">›</button>
+                            <button class="galeria-flecha" onclick="event.stopPropagation(); cambiarImagenGaleriaJuego(${juego.id}, -1)" aria-label="Imagen anterior">‹</button>
+                            <button class="galeria-flecha" onclick="event.stopPropagation(); cambiarImagenGaleriaJuego(${juego.id}, 1)" aria-label="Imagen siguiente">›</button>
                         </div>
                     ` : ''}
-                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, 0.8); color: #ffd700; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; border: 2px solid #ffd700;">💾 ${juego.tamaño}</div>
+                    <div class="juego-size">💾 ${juego.tamaño}</div>
                 </div>
                 ${tieneVariasImagenes ? `
                     <div class="galeria-miniaturas">
                         ${juego.imagenes.map((img, idx) => `
-                            <img src="${img}" class="galeria-miniatura ${idx === 0 ? 'active' : ''}" onclick="seleccionarImagenGaleriaJuego(${juego.id}, ${idx})" data-juego="${juego.id}" data-indice="${idx}">
+                            <img src="${img}" class="galeria-miniatura ${idx === 0 ? 'active' : ''}" onclick="seleccionarImagenGaleriaJuego(${juego.id}, ${idx})" data-juego="${juego.id}" data-indice="${idx}" alt="" loading="lazy">
                         `).join('')}
                     </div>
                 ` : ''}
-                <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(22, 33, 62, 0.9) 0%, rgba(15, 52, 96, 0.9) 100%);">
-                    <h3 style="color: #ffd700; margin-bottom: 0.5rem; font-size: 1.3rem;">${juego.nombre}</h3>
-                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 0.5rem;">${juego.subtitulo}</p>
-                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                        <span style="background: rgba(255, 215, 0, 0.2); color: #ffd700; padding: 4px 12px; border-radius: 15px; font-size: 0.85rem;">📅 ${juego.año}</span>
-                        <span style="background: rgba(255, 215, 0, 0.2); color: #ffd700; padding: 4px 12px; border-radius: 15px; font-size: 0.85rem;">${juego.genero}</span>
+                <div class="juego-body">
+                    <h3>${juego.nombre}</h3>
+                    <p class="juego-sub">${juego.subtitulo}</p>
+                    <div class="juego-tags">
+                        <span>📅 ${juego.año}</span>
+                        <span>${juego.genero}</span>
                     </div>
-                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 1rem;">${juego.descripcion}</p>
-                    <a href="${juego.linkDescarga}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" ${juego.linkDescarga === '#' ? 'onclick="event.preventDefault(); alert(\'Próximamente disponible\')"' : ''}>
-                        <button class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">
-                            ⬇️ Descargar (${juego.tamaño})
-                        </button>
+                    <p class="juego-desc">${juego.descripcion}</p>
+                    <a class="btn btn-primary juego-btn" href="${juego.linkDescarga}" target="_blank" rel="noopener noreferrer" ${juego.linkDescarga === '#' ? 'onclick="event.preventDefault(); alert(\'Próximamente disponible\')"' : ''}>
+                        ⬇️ Descargar (${juego.tamaño})
                     </a>
                 </div>
             </div>
