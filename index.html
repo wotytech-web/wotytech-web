@@ -1,273 +1,252 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WotyTech Soluciones Informáticas</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WotyTech | Soporte técnico, reparaciones, páginas web y apps</title>
+<meta name="description" content="WotyTech Soluciones Informáticas: soporte técnico y reparaciones en zona oeste, microcentro y zona norte; páginas web y aplicaciones para comercios y emprendimientos; mantenimiento mensual.">
+<meta name="theme-color" content="#6d28d9">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WotyTech Soluciones Informáticas">
+<meta property="og:description" content="Soporte técnico, reparaciones, páginas web y aplicaciones para tu hogar y tu negocio.">
+<meta property="og:image" content="https://wotytech-informatica.netlify.app/imagenes/logo.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-        <!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5X18ZWZX31"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-5X18ZWZX31');
 </script>
-    <script src="https://sdk.mercadopago.com/js/v2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- ============================================
-         SEGURIDAD: Headers de protección agregados
-         ============================================ -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    
-    <!-- Estilos CSS externos -->
-    <link rel="stylesheet" href="styles.css">
+<script src="https://sdk.mercadopago.com/js/v2" defer></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.view{display:block !important}</style></noscript>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="#inicio" class="logo">
-                <img src="https://i.ibb.co/yzHjnQW/logo.jpg" alt="WotyTech Logo" class="logo-img">
-                WotyTech
-            </a>
-            <ul class="nav-links">
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#productos">Productos</a></li>
-                <li><a href="#juegos">RetroGames</a></li>
-                <li class="nav-item">
-                    <a href="#contacto" onclick="toggleDropdown(event)">Contacto ▼</a>
-                    <div class="dropdown-menu" id="dropdownContacto">
-                        <a href="https://wa.me/541131721889" target="_blank" class="dropdown-item">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="dropdown-icon">
-                            <span>WhatsApp</span>
-                        </a>
-                        <a href="https://instagram.com/wotytech" target="_blank" class="dropdown-item">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="dropdown-icon">
-                            <span>Instagram</span>
-                        </a>
-                        <a href="/cdn-cgi/l/email-protection#c5b2aab1bcb1a0a6adacaba3aab7a8a4b1aca6a485a2a8a4aca9eba6aaa8" class="dropdown-item">
-                            <span style="font-size: 30px;">📧</span>
-                            <span>Email</span>
-                        </a>
-                    </div>
-                </li>
-            </ul>
-        </nav>
-    </header>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-    <section id="inicio" class="hero">
-        <div class="hero-title">
-            <div class="hero-title-main">Woty Tech</div>
-            <div class="hero-title-sub">Servicios Informáticos</div>
-        </div>
-        <p>Tu aliado tecnológico de confianza. Soporte técnico profesional y productos de calidad.</p>
-        <div class="cta-buttons">
-            <a href="#servicios" class="btn btn-primary">Ver Servicios</a>
-            <a href="#contacto" class="btn btn-primary">Contactar Ahora</a>
-            <a href="#productos" class="btn btn-secondary">Ver Productos</a>
-        </div>
-    </section>
+<header class="site-header">
+ <div class="container bar">
+  <div class="bar-l">
+   <button class="icon-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <a class="logo" href="#inicio"><img src="imagenes/logo.jpg" alt="" width="40" height="40"><span>Woty<b>Tech</b></span></a>
+  </div>
+  <div class="bar-r">
+   <a class="hlink" href="#productos" data-nav="productos">Productos</a>
+   <a class="hlink" href="#juegos" data-nav="juegos">RetroGames</a>
+   <a class="btn btn-primary btn-sm shine" href="https://wa.me/541131721889" target="_blank" rel="noopener">Escribinos</a>
+  </div>
+ </div>
+ <div class="gbar" aria-hidden="true"></div>
+</header>
 
-    <section id="servicios">
-        <h2>Nuestros Servicios</h2>
-        <div class="servicios-grid">
-            <div class="servicio-card">
-                <div class="servicio-icon">🏠</div>
-                <h3>Soporte Onsite</h3>
-                <p>Visitamos tu domicilio u oficina para resolver cualquier problema técnico de forma presencial.</p>
-            </div>
-            <div class="servicio-card">
-                <div class="servicio-icon">💬</div>
-                <h3>Soporte Online</h3>
-                <p>Asistencia remota por redes sociales. Resolvemos tus problemas desde donde estés.</p>
-            </div>
-            <div class="servicio-card">
-                <div class="servicio-icon">🔧</div>
-                <h3>Reparaciones</h3>
-                <p>Reparación de notebooks, PCs de escritorio y componentes. Diagnóstico sin cargo.</p>
-            </div>
-            <div class="servicio-card">
-                <div class="servicio-icon">⚡</div>
-                <h3>Upgrades</h3>
-                <p>Mejoramos tu equipo con componentes de última generación. Más velocidad y rendimiento.</p>
-            </div>
-            <div class="servicio-card">
-                <div class="servicio-icon">🛡️</div>
-                <h3>Seguridad</h3>
-                <p>Eliminación de virus, malware y protección de tus datos importantes.</p>
-            </div>
-            <div class="servicio-card">
-                <div class="servicio-icon">💾</div>
-                <h3>Backup & Recuperación</h3>
-                <p>Respaldo de datos y recuperación de información perdida.</p>
-            </div>
-        </div>
-    </section>
+<div class="drawer" id="drawer" hidden>
+ <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="drawer-top"><span class="logo"><img src="imagenes/logo.jpg" alt="" width="40" height="40"><span>Woty<b>Tech</b></span></span>
+  <button class="icon-btn" id="btnClose" aria-label="Cerrar menú"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="drawer-nav"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#soporte" data-nav="soporte">Soporte y reparaciones</a><a href="#web" data-nav="web">Páginas web y apps</a><a href="#productos" data-nav="productos">Productos</a><a href="#juegos" data-nav="juegos">RetroGames</a><a href="#contacto" data-nav="contacto">Contacto</a></nav>
+  <div class="drawer-foot"><b>Contacto</b><span>+54 11 3172-1889</span><span>@wotytech</span><span>Buenos Aires, Argentina</span></div>
+ </aside>
+ <button class="drawer-bg" id="drawerBg" aria-label="Cerrar menú"></button>
+</div>
 
-    <section id="productos">
-        <h2>Nuestros Productos</h2>
-        <div class="productos-grid" id="productosContainer"></div>
-    </section>
+<main id="main">
 
-   <section id="juegos" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 80px 2rem; position: relative;">
-    <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="color: #ffd700; text-shadow: 0 0 20px #ffd700;">🎮 Juegos Clásicos Gratis</h2>
-        
-        <div style="background: rgba(255, 215, 0, 0.1); border: 2px solid #ffd700; border-radius: 15px; padding: 1.5rem; margin-bottom: 3rem; text-align: center; backdrop-filter: blur(10px);">
-            <p style="color: #ffd700; font-size: 0.95rem; margin: 0;">
-                ⚠️ <strong>Abandonware Legal:</strong> Todos los juegos aquí listados son considerados abandonware (software abandonado por sus creadores). Descarga directa desde nuestro servidor seguro.
-            </p>
-        </div>
+<section class="view active" id="view-inicio" data-view="inicio">
+ <div class="hero">
+  <div class="hero-bg" aria-hidden="true"><i class="hb1"></i><i class="hb2"></i><i class="hgrid"></i><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span><span class="dot d5"></span><span class="dot d6"></span><span class="dot d7"></span><span class="dot d8"></span></div>
+  <div class="container hero-in">
+   <div class="eyebrow light">Soluciones informáticas · Buenos Aires</div>
+   <h1>Tecnología para tu hogar y para tu negocio</h1>
+   <p class="lead">Soporte técnico, reparaciones, páginas web/aplicaciones para comercios y emprendimientos. También nos ocupamos del mantenimiento mensual.</p>
+   <div class="cta"><a class="btn btn-primary shine" href="https://wa.me/541131721889" target="_blank" rel="noopener"><img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="" width="22" height="22" loading="lazy">Hablemos por WhatsApp</a><a class="btn btn-light" href="https://instagram.com/wotytech" target="_blank" rel="noopener"><img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="" width="22" height="22" loading="lazy">Seguinos en Instagram</a></div>
+  </div>
+  <div class="container"><div class="trust"><div class="trust-item"><span class="trust-ic"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Consultas y diagnóstico remoto sin cargo</span></div><div class="trust-item"><span class="trust-ic"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Soporte onsite y online</span></div><div class="trust-item"><span class="trust-ic"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Páginas y apps para tu comercio</span></div><div class="trust-item"><span class="trust-ic"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Mantenimiento mensual</span></div></div></div>
+ </div>
 
-        <div class="productos-grid" id="juegosContainer"></div>
+ <section class="section alt" id="dedicamos"><div class="container stack gap40">
+  <div class="head"><h2>A qué nos dedicamos</h2><p class="sub">Tres áreas, un mismo equipo: desde arreglar tu equipo hasta poner tu negocio en internet y mantenerlo funcionando.</p></div>
+  <div class="grid g3"><article class="card card-lg glow"><div class="card-icon lg"><svg class="ico " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Soporte técnico y reparaciones</h3><p>Revisamos y reparamos notebooks, PCs de escritorio, componentes y servidores. Si tu equipo anda lento, no enciende, se calienta o tiene fallas, buscamos la causa y te explicamos la solución. Atendemos en tu domicilio u oficina, o de forma remota desde donde estés.</p><a class="more" href="#soporte">Ver más →</a></article><article class="card card-lg glow"><div class="card-icon lg"><svg class="ico " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg></div><h3>Páginas web y aplicaciones</h3><p>Creamos páginas web, tiendas online y aplicaciones personalizadas para comercios y emprendimientos. Analizamos tu proyecto con vos y lo adaptamos a tu rubro, para que tu negocio tenga presencia digital y tus clientes puedan encontrarte, conocerte y contactarte.</p><a class="more" href="#web">Ver más →</a></article><article class="card card-lg glow"><div class="card-icon lg"><svg class="ico " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></div><h3>Mantenimiento mes a mes</h3><p>No te dejamos solo después de publicar. Nos encargamos del mantenimiento mensual de tu página o aplicación para que siga funcionando bien, actualizada y lista para tus clientes, sin que tengas que preocuparte por la parte técnica.</p><a class="more" href="#web">Ver más →</a></article></div>
+  <div class="chips"><span class="chips-t">También hacemos:</span><a class="chip" href="#soporte">Upgrades</a><a class="chip" href="#soporte">Seguridad y antivirus</a><a class="chip" href="#soporte">Backup y recuperación</a><a class="chip" href="#productos">Venta de productos</a><a class="chip" href="#juegos">RetroGames</a></div>
+ </div></section>
 
-        <div style="background: rgba(0, 116, 186, 0.1); border: 2px solid #0074ba; border-radius: 15px; padding: 2rem; margin-top: 3rem; backdrop-filter: blur(10px);">
-            <h3 style="color: #ffd700; text-align: center; margin-bottom: 1rem; font-size: 1.5rem;">💡 ¿Cómo jugar estos clásicos?</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; color: rgba(255,255,255,0.9);">
-                <div>
-                    <p style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">1. Descargá el juego</strong></p>
-                    <p style="font-size: 0.9rem;">Click en el botón para descargar directo desde Google Drive.</p>
-                </div>
-                <div>
-                    <p style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">2. Usá DOSBox</strong></p>
-                    <p style="font-size: 0.9rem;">La mayoría vienen configurados con DOSBox incluido.</p>
-                </div>
-                <div>
-                    <p style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">3. ¿Problemas técnicos?</strong></p>
-                    <p style="font-size: 0.9rem;"><a href="#contacto" style="color: #ffd700; text-decoration: none;">¡Contactanos!</a> Te ayudamos a configurarlo.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+ <section class="section"><div class="container two">
+  <div class="stack">
+   <h2>Quiénes somos</h2>
+   <p class="body">WotyTech nació desde cero, hace algunos años, y creció trabajando de cerca con cada cliente, resolviendo problemas reales de personas, comercios y emprendimientos. Cada trabajo nos fue enseñando que lo que más valora la gente es que la escuchen y que le den una respuesta clara.</p>
+   <p class="body">Hoy la tecnología es parte fundamental de la vida cotidiana: trabajamos, estudiamos, nos comunicamos y vendemos a través de una computadora o un celular. Cuando un equipo falla, todo se frena. Por eso lo que más cuidamos es el tiempo de atención: respondemos rápido, nos ocupamos del problema y te mantenemos informado en cada paso.</p>
+   <p class="body">Nuestra base está en zona oeste, pero atendemos en microcentro y zona norte. Si estás en otra zona, lo conversamos y vemos la mejor manera de ayudarte, ya sea en persona o a distancia.</p>
+  </div>
+  <div class="stack gap14">
+   <div class="mini"><h3>Diagnóstico en 24 hs</h3><p>Una vez identificado el problema, buscamos entregarte el diagnóstico dentro de las 24 horas.</p></div>
+   <div class="mini"><h3>Consulta remota sin cargo</h3><p>Las consultas y los diagnósticos a distancia no tienen costo.</p></div>
+   <div class="mini"><h3>Zona oeste, microcentro y norte</h3><p>Atendemos en esas zonas, y consultanos por otras.</p></div>
+  </div>
+ </div></section>
+
+ <section class="band"><div class="container stats"><div class="stat"><div class="stat-n"><span class="count n24"></span><span> hs</span></div><div class="stat-l">Para tu diagnóstico</div><div class="stat-s">Una vez identificado el problema.</div></div><div class="stat"><div class="stat-n"><span class="count n3"></span><span> a </span><span class="count n5"></span><span> meses</span></div><div class="stat-l">De garantía en servicios</div><div class="stat-s">Según el caso, desde la solución.</div></div><div class="stat"><div class="stat-n"><span class="count n6"></span><span> meses</span></div><div class="stat-l">De garantía en productos</div><div class="stat-s">Cubrimos las fallas del producto.</div></div></div></section>
+
+ <section class="section"><div class="container stack gap40">
+  <h2>Lo que dicen nuestros clientes</h2>
+  <div class="grid g2"><figure class="quote"><div class="qmark" aria-hidden="true">“</div><blockquote>El equipo me hacía mucho ruido y se apagaba todo el tiempo. Los contacté y me diagnosticaron cuál era el problema para después solucionármelo. Hoy el equipo está operativo, sin ruido, y no se volvió a apagar.</blockquote><figcaption>Natalia</figcaption></figure><figure class="quote"><div class="qmark" aria-hidden="true">“</div><blockquote>El equipo me levantaba mucha temperatura al cargar juegos. Me diagnosticaron que era un problema de temperatura y fue así. Les envié la compu y me lo solucionaron.</blockquote><figcaption>Leonel</figcaption></figure></div>
+ </div></section>
 </section>
 
-<!-- Nueva Sección de Streaming - Agregar después de la sección de juegos -->
-<section id="streaming" class="streaming-section">
-    <h2>🎮 Seguinos en Vivo</h2>
-    <p class="streaming-intro">Unite a nuestras transmisiones donde se juegan clásicos y actuales</p>
-    
-    <div class="streaming-container">
-        <a href="https://twitch.tv/mirkolivegames" target="_blank" class="streaming-card">
-            <div class="streaming-icon twitch-bg">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="50" height="50">
-                    <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
-                </svg>
-            </div>
-            <div class="streaming-info">
-                <h3>Twitch</h3>
-                <p class="username">@mirkolivegames</p>
-                <span class="streaming-btn">Ver Canal →</span>
-            </div>
-        </a>
-        
-        <a href="https://kick.com/mirkolive" target="_blank" class="streaming-card">
-            <div class="streaming-icon kick-bg">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="50" height="50">
-                    <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L19.82 8 12 11.82 4.18 8 12 4.18zM4 9.68l7 3.5v7.64l-7-3.5V9.68zm16 0v7.64l-7 3.5v-7.64l7-3.5z"/>
-                </svg>
-            </div>
-            <div class="streaming-info">
-                <h3>Kick</h3>
-                <p class="username">@mirkolive</p>
-                <span class="streaming-btn">Ver Canal →</span>
-            </div>
-        </a>
-    </div>
-</section>
+<section class="view" id="view-soporte" data-view="soporte"><div class="container page stack gap56">
+ <div class="head"><a class="back" href="#inicio">← Inicio</a><h1 class="h1s">Soporte técnico y reparaciones</h1>
+ <p class="sub">Todo lo que necesita tu equipo para funcionar bien, con atención rápida y trabajos garantizados. Atendemos a particulares, comercios y empresas, con la misma dedicación en cada caso.</p>
+ <ul class="facts"><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Equipos:</b> marcas como HP, Dell, Asus y Lenovo, equipos clones y servidores.</span></li><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Diagnóstico:</b> primero te damos uno general. El detalle exacto se confirma al revisar el equipo.</span></li><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Garantía:</b> de 3 a 5 meses en los trabajos, según el caso.</span></li><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Formas de pago:</b> Mercado Pago, transferencia o efectivo.</span></li></ul></div>
+ <div class="grid g3"><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></div><h3>Soporte onsite</h3><p>Visitamos tu domicilio u oficina para resolver el problema ahí mismo, sin que tengas que trasladar el equipo. Ideal para comercios y oficinas que no pueden parar, y para equipos difíciles de mover.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Soporte online</h3><p>Asistencia a distancia, coordinada por WhatsApp o redes sociales. Muchos problemas de configuración, programas o rendimiento se resuelven sin salir de casa. La consulta y el diagnóstico remoto no tienen cargo.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Reparaciones</h3><p>Reparación de notebooks, PCs de escritorio, componentes y servidores, de marcas como HP, Dell, Asus y Lenovo, y también equipos clones. Primero te damos un diagnóstico general y, al revisar el equipo, confirmamos qué tiene exactamente. Todos los trabajos tienen garantía.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>Upgrades</h3><p>Si tu equipo quedó lento o se queda corto, muchas veces no hace falta cambiarlo: con un buen upgrade de memoria o almacenamiento puede rendir mucho mejor. Te asesoramos sobre qué conviene en cada caso.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Seguridad</h3><p>Eliminamos virus y malware, y configuramos la protección de tu equipo para que trabajes con tranquilidad. Cuidamos tu información personal y la de tu negocio.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Backup y recuperación</h3><p>Hacemos copias de seguridad de tus archivos importantes y, si ya perdiste información, intentamos recuperarla. Más vale prevenir: te ayudamos a que no dependas de un solo disco.</p></article></div>
+ <div class="stack"><h2 class="h2s">¿Te pasa algo de esto?</h2><div class="grid g4"><div class="mini"><h3>El equipo está lento</h3><p>Tarda en encender, se traba o los programas no responden. Buscamos la causa y te proponemos la solución.</p></div><div class="mini"><h3>No enciende o no da imagen</h3><p>Puede ser la fuente, la memoria, la placa o la pantalla. Lo revisamos pieza por pieza.</p></div><div class="mini"><h3>Se calienta o se apaga solo</h3><p>Suele indicar problemas de temperatura o ventilación. Conviene revisarlo antes de que dañe otras piezas.</p></div><div class="mini"><h3>Equipo lleno de polvo o sucio</h3><p>El polvo acumulado tapa la ventilación y hace trabajar de más al equipo. Una limpieza a tiempo alarga su vida útil.</p></div><div class="mini"><h3>Sin internet o con la red fallando</h3><p>Conexión que se corta, wifi inestable o equipos que no se conectan. Lo revisamos, muchas veces de forma remota.</p></div><div class="mini"><h3>Virus o comportamientos raros</h3><p>Ventanas que aparecen solas, programas que no instalaste o archivos que no abren. Limpiamos el equipo y lo protegemos.</p></div><div class="mini"><h3>Sin protección</h3><p>Un equipo sin antivirus ni configuración de seguridad está expuesto. Lo dejamos protegido.</p></div><div class="mini"><h3>Sin respaldo de tu información</h3><p>Si el disco falla, se pierde todo. Armamos un respaldo para que tus archivos importantes estén a salvo.</p></div></div></div>
+ <div class="stack"><h2 class="h2s">Servidores y redes</h2><div class="grid g2">
+  <article class="card"><h3>Servidores</h3><p>Cuidamos el equipo que concentra la información de tu comercio u oficina. Hacemos limpieza, diagnóstico de problemas, configuración de servidores de archivos y copias de seguridad (backups), para que tu información esté ordenada, compartida entre tus equipos y a salvo.</p></article>
+  <article class="card"><h3>Redes y wifi</h3><p>Instalamos y arreglamos redes wifi y cableado, para que la conexión sea estable en cada rincón de tu casa, comercio u oficina.</p></article></div>
+  <p class="note">Servicio disponible para particulares, oficinas y comercios.</p></div>
+ <div class="stack"><h2 class="h2s">Para quién trabajamos</h2><div class="grid g3"><article class="card soft"><h3>Particulares</h3><p>Asistimos las necesidades de cada cliente, resolviendo dudas e inconvenientes, tanto de quien trabaja desde su casa (home office) como del gamer que quiere disfrutar de los mejores juegos. Desde una computadora que no anda para hacer videollamadas, hasta una PC que no rinde como debería en tus juegos favoritos, te ayudamos a que todo funcione bien.</p></article><article class="card soft"><h3>Comercios</h3><p>Nos comprometemos a darte diagnósticos justos para que tu comercio siga funcionando y no pierda horas sin operar. Cuando falla la caja, la impresora, el sistema de ventas o la conexión, cada minuto cuenta: por eso priorizamos la rapidez y la claridad en la respuesta.</p></article><article class="card soft"><h3>Oficinas</h3><p>Brindamos asistencia a los usuarios finales de empresas para que no pierdan productividad. Equipos lentos, problemas con programas, impresoras o conexión: resolvemos los inconvenientes del día a día para que el equipo de trabajo pueda concentrarse en lo suyo.</p></article></div></div>
+ <div class="stack"><h2 class="h2s">Así trabajamos</h2><div class="grid g3">
+  <div class="step"><div class="step-n">01</div><h3>Escribinos</h3><p>Contanos qué le pasa a tu equipo por WhatsApp o Instagram. La consulta remota no tiene cargo.</p></div>
+  <div class="step"><div class="step-n">02</div><h3>Diagnóstico</h3><p>Revisamos el problema y te damos un diagnóstico general. Buscamos entregarlo dentro de las 24 hs una vez identificada la falla, y te explicamos las opciones disponibles.</p></div>
+  <div class="step"><div class="step-n">03</div><h3>Solución</h3><p>Reparamos, mejoramos o respaldamos tu equipo, en tu domicilio o de forma remota. El trabajo tiene garantía de 3 a 5 meses según el caso, y podés pagar por Mercado Pago, transferencia o en efectivo.</p></div></div></div>
+ <div class="stack"><h2 class="h2s">Preguntas frecuentes</h2><div class="faqs">
+  <details class="faq"><summary><span>¿Cuánto tarda el servicio?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Depende del diagnóstico final. Una vez identificado el problema, te explicamos qué hay que hacer y cuánto demanda.</div></details>
+  <details class="faq"><summary><span>¿Cómo se paga?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Por Mercado Pago, transferencia o efectivo.</div></details>
+  <details class="faq"><summary><span>¿Y si mi equipo no tiene arreglo?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Nunca queda un problema sin solución: los componentes que ya no sirven se pueden reemplazar.</div></details>
+  <details class="faq"><summary><span>¿Tienen garantía?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Sí, de 3 a 5 meses según el caso, a partir de la solución del problema.</div></details>
+  <details class="faq"><summary><span>¿Hacen visitas a domicilio?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Sí. Se coordinan según el problema y si el diagnóstico previo lo amerita.</div></details></div></div>
+</div></section>
 
-<section id="contacto">
-    <h2>Contactanos</h2>
-    <div class="contacto-grid">
-        <!-- WhatsApp -->
-        <a href="https://wa.me/541131721889" target="_blank" style="text-decoration: none;">
-            <div class="contacto-card">
-                <div class="contacto-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width: 80px; height: 80px;">
-                </div>
-                <h3>WhatsApp</h3>
-                <p style="color: white; font-size: 1.1rem;">+54 11 3172-1889</p>
-            </div>
-        </a>
-        
-        <!-- Instagram con QR -->
-        <div class="contacto-card instagram-card">
-            <a href="https://instagram.com/wotytech" target="_blank" style="text-decoration: none;">
-                <div class="contacto-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" style="width: 80px; height: 80px;">
-                </div>
-                <h3>Instagram</h3>
-                <p style="color: white; font-size: 1.1rem;">@wotytech</p>
-            </a>
-            
-            <!-- QR Popup -->
-            <div class="qr-popup">
-                <img src="https://i.ibb.co/fz6kzVjS/Wotyqr.jpg" alt="QR Instagram WotyTech" class="qr-image">
-                <p class="qr-text">Escaneá para seguirnos</p>
-            </div>
-        </div>
-        
-        <!-- Email -->
-        <a href="/cdn-cgi/l/email-protection#f1869e858885949299989f979e839c9085989290b1969c90989ddf929e9c" style="text-decoration: none;">
-            <div class="contacto-card">
-                <div class="contacto-icon">
-                    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" style="width: 80px; height: 80px;">
-                </div>
-                <h3>Email</h3>
-                <p style="color: white; font-size: 1.1rem;"><span class="__cf_email__" data-cfemail="87f0e8f3fef3e2e4efeee9e1e8f5eae6f3eee4e6c7e0eae6eeeba9e4e8ea">[email&#160;protected]</span></p>
-            </div>
-        </a>
-    </div>
-</section>
+<section class="view" id="view-web" data-view="web"><div class="container page stack gap56">
+ <div class="head"><a class="back" href="#inicio">← Inicio</a><div class="eyebrow">Para comercios y emprendimientos</div><h1 class="h1s">Páginas web y aplicaciones para tu negocio</h1>
+ <p class="sub">Desarrollamos páginas web y aplicaciones personalizadas, hechas a medida, y nos ocupamos de su mantenimiento. Se adaptan a cualquier tipo de negocio.</p></div>
+ <div class="grid g3"><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg></div><h3>Páginas web</h3><p>Una página clara y profesional que presenta tu negocio, tus servicios y tus datos de contacto. Pensada para que tus clientes te encuentren, entiendan rápido qué ofrecés y puedan escribirte con un toque.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 .8.8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div><h3>Tienda online</h3><p>Catálogo de productos con carrito de compras y cobro con Mercado Pago, como el de esta misma web. Vendé online a cualquier hora y gestioná tus productos de forma simple.</p></article><article class="card glow"><div class="card-icon"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M11 18h2"/></svg></div><h3>Aplicaciones a medida</h3><p>Aplicaciones personalizadas, hechas a medida de cómo trabaja tu negocio, sea cual sea su rubro. Si hoy llevás algo a mano o en planillas, lo podemos ordenar y simplificar en una herramienta pensada para vos.</p></article></div>
+ <div class="grid g3">
+  <div class="step"><div class="step-n">01</div><h3>Analizamos tu proyecto</h3><p>Charlamos con vos para entender qué necesita tu negocio, a quién le vendés y qué querés lograr. Con eso definimos el alcance del proyecto.</p></div>
+  <div class="step"><div class="step-n">02</div><h3>Armamos una base</h3><p>Llegamos a una primera propuesta concreta para que veas cómo sería tu página o aplicación antes de comprometerte con el desarrollo completo.</p></div>
+  <div class="step"><div class="step-n">03</div><h3>Avanzamos si te gusta</h3><p>Si la base te convence, desarrollamos el proyecto completo. Una vez publicado, seguimos a tu lado con el mantenimiento mensual.</p></div></div>
+ <div class="maint"><div class="stack gap14"><div class="eyebrow">Mantenimiento mensual</div><h2 class="h2s">Tu página no termina el día que se publica</h2>
+ <p class="body">Una página o aplicación necesita cuidado constante: actualizaciones, ajustes y alguien atento por si algo falla. Nos encargamos del mantenimiento mes a mes para que siga funcionando y actualizada, sin que tengas que ocuparte vos, y para que tu negocio no se frene por un problema técnico.</p></div>
+ <ul class="mlist"><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Cambios y actualizaciones</li><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Revisión de que todo funcione bien</li><li><svg class="ico tick" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Soporte cuando lo necesites</li></ul></div>
+ <div class="stack"><h2 class="h2s">Preguntas frecuentes</h2><div class="faqs">
+  <details class="faq"><summary><span>¿Necesito dominio y hosting propios?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Sí. Para que tu página o aplicación esté en internet hace falta un dominio (la dirección, por ejemplo tunegocio.com.ar) y un servicio de hosting donde se aloje. Nosotros nos encargamos de resolverlo por vos, haciendo toda la gestión y la configuración. Tienen un costo aparte del desarrollo, y el pago lo realiza siempre directamente el cliente con su tarjeta, de modo que el dominio y el hosting quedan a su nombre y bajo su control.</div></details>
+  <details class="faq"><summary><span>¿Cuánto tarda un proyecto?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Depende de cada proyecto. Todo lo que hacemos es personalizado, así que el tiempo y el alcance dependen de qué tan grande o completo lo quieras: no es lo mismo una página de presentación simple que una tienda online o una aplicación con muchas funciones. No hay un límite en lo que se puede hacer: se arma como lo quiera el cliente. Después de analizar tu idea, te contamos cuánto demandaría.</div></details>
+  <details class="faq"><summary><span>¿Quién hace los cambios después de publicar?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">En general, los cambios están incluidos dentro del mantenimiento mensual. Así no tenés que preocuparte por la parte técnica: nos pedís lo que necesitás actualizar y nosotros nos ocupamos de hacerlo, además de mantener todo funcionando.</div></details>
+  <details class="faq"><summary><span>¿Cómo empezamos?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Analizamos tu proyecto con vos y armamos una primera base. Si te parece bien, avanzamos; si no, lo ajustamos hasta que quede como lo imaginás. Podés escribirnos por WhatsApp para empezar la conversación.</div></details>
+  <details class="faq"><summary><span>¿Sirve para cualquier tipo de negocio?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Sí. Las páginas y aplicaciones se adaptan a cualquier tipo de negocio, ya que se diseñan a medida de cómo trabajás y de lo que necesitan tus clientes.</div></details></div></div>
+ <div class="stack"><h2 class="h2s">Mis proyectos</h2><div class="grid g2">
+  <article class="card"><div class="eyebrow">Aplicación móvil</div><h3>Shangai Drinks</h3><p>Aplicación desarrollada para Android y para iOS.</p></article>
+  <article class="card"><div class="eyebrow">Página web</div><h3>WotyTech</h3><p>Esta misma página, con tienda online, carrito y cobro por Mercado Pago.</p></article></div></div>
+ <div class="cta-row"><a class="btn btn-primary shine" href="https://wa.me/541131721889" target="_blank" rel="noopener">Consultá por tu proyecto</a><span class="muted">Contanos qué necesita tu negocio y lo vemos juntos.</span></div>
+</div></section>
 
-    <footer>
-        <p>&copy; 2026 WotyTech Soluciones Informáticas. Todos los derechos reservados.</p>
-        <p>Buenos Aires, Argentina</p>
-    </footer>
+<section class="view" id="view-productos" data-view="productos"><div class="container page stack gap40">
+ <div class="head"><a class="back" href="#inicio">← Inicio</a><h1 class="h1s">Productos</h1>
+ <p class="sub">Componentes e insumos disponibles. Sumalos al carrito y pagá con Mercado Pago, depósito o transferencia bancaria.</p>
+ <div class="chips"><span class="pill">Mercado Pago, depósito o transferencia</span><span class="pill">Hacemos envíos</span><span class="pill">Garantía de 6 meses</span></div></div>
+ <div class="productos-grid" id="productosContainer"></div>
+ <div class="stack"><h2 class="h2s">Cómo comprar</h2><div class="grid g3">
+  <div class="step"><div class="step-n">01</div><h3>Elegí tus productos</h3><p>Mirá el stock disponible y sumá al carrito lo que necesitás.</p></div>
+  <div class="step"><div class="step-n">02</div><h3>Pagá</h3><p>Podés abonar con Mercado Pago, depósito o transferencia bancaria.</p></div>
+  <div class="step"><div class="step-n">03</div><h3>Programamos el envío</h3><p>Coordinamos el envío de tu compra. El costo del envío corre por cuenta del comprador.</p></div></div></div>
+ <div class="stack"><h2 class="h2s">Preguntas frecuentes</h2><div class="faqs">
+  <details class="faq"><summary><span>¿Cómo funcionan los envíos?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Los envíos se pueden programar y siempre están a cargo del comprador. Una vez hecha la compra, coordinamos con vos cómo y cuándo recibirla.</div></details>
+  <details class="faq"><summary><span>¿Puedo retirar mi compra en persona?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">No. Es una tienda online, por lo que todas las compras se entregan mediante envío.</div></details>
+  <details class="faq"><summary><span>¿Tienen garantía los productos?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a">Sí, todos tienen 6 meses de garantía. Si el producto presenta una falla, nosotros la cubrimos.</div></details></div></div>
+ <p class="note">Al comprar aceptás los <a href="#terminos">términos de compra</a>.</p>
+</div></section>
 
-    <div class="carrito-flotante" onclick="toggleCarrito()">
-        🛒
-        <span class="carrito-badge" id="carritoCount">0</span>
-    </div>
+<section class="view" id="view-juegos" data-view="juegos"><div class="container page stack gap40">
+ <div class="head"><a class="back" href="#inicio">← Inicio</a><div class="eyebrow">Gaming</div><h1 class="h1s">RetroGames: juegos clásicos gratis</h1>
+ <p class="welcome">Bienvenido, bienvenida a RetroGames. Este es un lugar para volver a esos días.</p>
+ <p class="sub">¿Te acordás de la tarde en que prendías la compu solo para jugar "un ratito" y se te hacía de noche? ¿Del ruido de la máquina arrancando, de los disquetes y los CDs que se prestaban entre amigos, de las pantallas pixeladas que para vos eran lo más? Esos juegos marcaron a toda una generación, y todavía hoy pueden darnos las mismas ganas de jugar.</p>
+ <p class="sub">Si viviste esa época, acá vas a sentirte en casa. Y si todavía no la conocés, es una buena oportunidad para descubrir cómo se jugaba antes.</p></div>
+ <div class="notice"><strong>Abandonware legal:</strong> todos los juegos aquí listados son considerados abandonware (software abandonado por sus creadores). Descarga directa desde Google Drive.</div>
+ <div class="productos-grid" id="juegosContainer"></div>
+ <div class="stack"><h2 class="h2s">¿Cómo jugar estos clásicos?</h2><div class="grid g3">
+  <div class="step"><div class="step-n">01</div><h3>Descargá el juego</h3><p>Click en el botón para descargar directo desde Google Drive.</p></div>
+  <div class="step"><div class="step-n">02</div><h3>Usá DOSBox</h3><p>La mayoría vienen configurados con DOSBox incluido.</p></div>
+  <div class="step"><div class="step-n">03</div><h3>¿Problemas técnicos?</h3><p><a href="#contacto">¡Contactanos!</a> Te ayudamos a configurarlo.</p></div></div></div>
+ <div class="stack" id="streaming"><h2 class="h2s">Seguinos en vivo</h2><p class="sub">Unite a nuestras transmisiones donde se juegan clásicos y actuales.</p>
+ <div class="grid g2">
+  <a class="stream" href="https://twitch.tv/mirkolivegames" target="_blank" rel="noopener"><span class="stream-ic tw"><svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span><span><b>Twitch</b><small>@mirkolivegames</small></span><span class="go">Ver canal →</span></a>
+  <a class="stream" href="https://kick.com/mirkolive" target="_blank" rel="noopener"><span class="stream-ic ki"><svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" aria-hidden="true"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L19.82 8 12 11.82 4.18 8 12 4.18zM4 9.68l7 3.5v7.64l-7-3.5V9.68zm16 0v7.64l-7 3.5v-7.64l7-3.5z"/></svg></span><span><b>Kick</b><small>@mirkolive</small></span><span class="go">Ver canal →</span></a></div></div>
+</div></section>
 
-    <div class="modal" id="carritoModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Tu Carrito</h2>
-                <span class="close-modal" onclick="toggleCarrito()">×</span>
-            </div>
-            <div id="carritoItems"></div>
-            <div class="carrito-total">
-                <h3>Total: $<span id="carritoTotal">0</span></h3>
-                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
-                    <button class="btn btn-primary" onclick="finalizarCompra()" style="width: 100%;">📱 Comprar por WhatsApp</button>
-                    <button class="btn btn-secondary" onclick="pagarMercadoPago()" style="width: 100%; background: #00b0ff; color: white; border-color: #000;">💳 Pagar con Mercado Pago</button>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="view" id="view-terminos" data-view="terminos"><div class="container narrow page stack gap32">
+ <a class="back" href="#inicio">← Inicio</a><h1 class="h1s">Términos de compra</h1>
+ <p class="body">Estas son las condiciones para comprar en la tienda online de WotyTechInformatica.</p>
+ <div class="stack gap8"><h3>1. Productos y stock</h3><p class="body">Los productos disponibles y su stock se muestran en la sección Productos. Los productos marcados como “Sin stock” no pueden comprarse.</p></div>
+ <div class="stack gap8"><h3>2. Formas de pago</h3><p class="body">Podés pagar con Mercado Pago, depósito o transferencia bancaria.</p></div>
+ <div class="stack gap8"><h3>3. Envíos</h3><p class="body">Los envíos se programan una vez realizada la compra y su costo siempre está a cargo del comprador. Al ser una tienda online, no se realizan entregas con retiro en persona.</p></div>
+ <div class="stack gap8"><h3>4. Garantía</h3><p class="body">Todos los productos tienen 6 meses de garantía. Si el producto presenta una falla, nosotros la cubrimos.</p></div>
+ <div class="stack gap8"><h3>5. Contacto</h3><p class="body">Para consultas sobre tu compra, escribinos por WhatsApp al +54 11 3172-1889 o por correo a <a href="mailto:wotytechinformatica@gmail.com">wotytechinformatica@gmail.com</a>.</p></div>
+</div></section>
+</main>
 
+<section class="section alt" id="formulario"><div class="container narrow stack gap24">
+ <div class="head center"><h2>Dejanos tu consulta</h2><p class="sub">Completá el formulario y te respondemos a la brevedad.</p></div>
+ <form class="form" name="contacto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="formContacto">
+  <input type="hidden" name="form-name" value="contacto">
+  <p class="hp"><label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <label>Nombre<input class="input" type="text" name="nombre" autocomplete="name" required minlength="2" maxlength="100"></label>
+  <label>Correo o teléfono<input class="input" type="text" name="contacto" autocomplete="email" required minlength="5" maxlength="100"></label>
+  <label>Tu consulta<textarea class="input" name="mensaje" rows="5" required minlength="10" maxlength="1000"></textarea></label>
+  <button class="btn btn-primary shine" type="submit" id="formBtn">Enviar consulta</button>
+  <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+ </form>
+</div></section>
 
+<section class="contact" id="contacto"><div class="container two">
+ <div class="stack gap16">
+  <h2>Hablemos de tu equipo o de tu negocio</h2>
+  <p class="lead soft">Contanos qué necesitás y te respondemos a la brevedad. Las consultas y diagnósticos remotos no tienen cargo.</p>
+  <div class="hours"><div><b>Lunes a viernes:</b> 9 a 18 hs</div><div><b>Sábados:</b> 9 a 14 hs</div><small>Fuera de horario también recibimos tu mensaje y lo respondemos según la demanda.</small></div>
+ </div>
+ <div class="stack gap14">
+  <a class="cbtn wa shine" href="https://wa.me/541131721889" target="_blank" rel="noopener"><span><img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="" width="22" height="22" loading="lazy">WhatsApp</span><span>+54 11 3172-1889</span></a>
+  <a class="cbtn" href="https://instagram.com/wotytech" target="_blank" rel="noopener"><span><img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="" width="22" height="22" loading="lazy">Instagram</span><span>@wotytech</span></a>
+  <a class="cbtn" href="mailto:wotytechinformatica@gmail.com"><span>Email</span><span>wotytechinformatica@gmail.com</span></a>
+  <div class="qr"><a href="https://www.instagram.com/wotytech/" target="_blank" rel="noopener"><img src="imagenes/qr-instagram.png" alt="Código QR de Instagram de WotyTech" width="120" height="120" loading="lazy"></a><span>Escaneá o tocá para seguirnos en Instagram</span></div>
+ </div>
+</div></section>
 
-    <!-- SEGURIDAD: Scripts externos protegidos -->
-    <script src="security.js"></script>
-    <script src="data.js"></script>
-    <script src="app-netlify.js"></script>
+<footer class="foot"><div class="container bar2">
+ <span>© 2026 WotyTechInformatica. Todos los derechos reservados.</span>
+ <a href="#terminos">Términos de compra</a>
+</div></footer>
+
+<a class="wa-float shine" href="https://wa.me/541131721889" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="" width="22" height="22" loading="lazy"></a>
+
+<div class="carrito-flotante" onclick="toggleCarrito()" role="button" tabindex="0" aria-label="Abrir carrito" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCarrito();}">
+ <svg class="ico " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 .8.8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+ <span class="carrito-badge" id="carritoCount">0</span>
+</div>
+
+<div class="modal" id="carritoModal">
+ <div class="modal-content">
+  <div class="modal-header"><h2>Tu carrito</h2><span class="close-modal" onclick="toggleCarrito()" role="button" aria-label="Cerrar">×</span></div>
+  <div id="carritoItems"></div>
+  <div class="carrito-total">
+   <h3>Total: $<span id="carritoTotal">0</span></h3>
+   <div class="pay">
+    <button class="btn btn-primary" onclick="finalizarCompra()">Comprar por WhatsApp</button>
+    <button class="btn btn-mp" onclick="pagarMercadoPago()">Pagar con Mercado Pago</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script src="security.js"></script>
+<script src="data.js"></script>
+<script src="app-netlify.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
