@@ -58,13 +58,13 @@ class Security {
         // document.addEventListener('contextmenu', e => e.preventDefault());
 
         // Detectar DevTools abierto (opcional - para protección adicional)
-        //this.detectDevTools();
+        // this.detectDevTools();
 
         // Limpiar consola periódicamente
-        //this.clearConsole();
+        // this.clearConsole();
 
         // Protección contra copiar código
-        this.protectCode();
+        // this.protectCode();
     }
 
     /**
@@ -152,10 +152,9 @@ class Security {
             const hostname = urlObj.hostname;
             
             // Verificar si el dominio está en la lista permitida
-            const isSameOrigin = hostname === window.location.hostname;
-const isAllowed = isSameOrigin || SecurityConfig.ALLOWED_IMAGE_DOMAINS.some(domain => 
-    hostname === domain || hostname.endsWith('.' + domain)
-);
+            const isAllowed = SecurityConfig.ALLOWED_IMAGE_DOMAINS.some(domain => 
+                hostname === domain || hostname.endsWith('.' + domain)
+            );
             
             if (!isAllowed) {
                 console.warn('🔒 Dominio de imagen no permitido:', hostname);
